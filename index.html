@@ -1,0 +1,1516 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MIDNIGHT BUTTERFLY</title>
+
+<style>
+/* =========================================
+   1. 見た目（CSS）
+========================================= */
+
+:root {
+  --black: #100609;
+  --wine: #350c1c;
+  --red: #9d2948;
+  --rose: #e6a1ac;
+  --gold: #d9b77e;
+  --gold-light: #f5dfb0;
+  --text: #f7e9e7;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 30px 14px 50px;
+  color: var(--text);
+  font-family: "Yu Mincho", "Hiragino Mincho ProN",
+    "Noto Serif JP", serif;
+
+  background:
+    radial-gradient(ellipse at 50% 0%, #77253b 0%, transparent 43%),
+    radial-gradient(ellipse at 0% 65%, #511329 0%, transparent 42%),
+    radial-gradient(ellipse at 100% 90%, #57182d 0%, transparent 40%),
+    linear-gradient(150deg, #210810, #0b0509 55%, #1c0710);
+
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: .2;
+  background-image:
+    radial-gradient(circle, #f0c1b5 1px, transparent 1.5px),
+    radial-gradient(circle, #d9b77e 1px, transparent 1.5px);
+  background-size: 85px 85px, 137px 137px;
+  z-index: 0;
+}
+
+button, input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid #ffe4a8;
+  outline-offset: 4px;
+}
+
+.container {
+  max-width: 480px;
+  margin: auto;
+  position: relative;
+  z-index: 1;
+}
+
+.top-line {
+  text-align: center;
+  color: var(--gold);
+  font-family: Georgia, serif;
+  font-size: 11px;
+  letter-spacing: 5px;
+  margin-bottom: 20px;
+}
+
+h1 {
+  text-align: center;
+  font-family: Georgia, serif;
+  font-weight: normal;
+  font-size: clamp(34px, 9vw, 47px);
+  letter-spacing: 4px;
+  margin: 0;
+
+  background: linear-gradient(
+    120deg, #fff0d2, #d8ad79,
+    #f9d8d6, #c68c74, #f7e5bd
+  );
+
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.subtitle {
+  text-align: center;
+  color: var(--gold);
+  font-family: Georgia, serif;
+  font-size: 10px;
+  letter-spacing: 5px;
+  margin: 12px 0;
+}
+
+.main-emblem {
+  text-align: center;
+  font-size: 54px;
+  margin: 15px 0 20px;
+  filter: drop-shadow(0 0 15px #ed8ba8);
+}
+
+.main-card {
+  position: relative;
+  padding: 25px 18px;
+  margin-bottom: 25px;
+
+  background: linear-gradient(
+    145deg,
+    #481525ee,
+    #210b15f5 55%,
+    #401323ee
+  );
+
+  border: 1px solid #c59b7188;
+  border-radius: 5px;
+
+  box-shadow:
+    0 0 0 5px #d8ae7810,
+    0 0 30px #c0395940,
+    0 20px 60px #00000080,
+    inset 0 0 35px #e7a1ac0b;
+}
+
+.main-card::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border: 1px solid #c59b713b;
+  pointer-events: none;
+}
+
+.card-butterfly {
+  position: absolute;
+  top: 12px;
+  right: 15px;
+  font-size: 26px;
+}
+
+.section-title {
+  color: var(--gold-light);
+  font-family: Georgia, serif;
+  font-size: 11px;
+  letter-spacing: 4px;
+  margin-bottom: 10px;
+}
+
+.section-japanese {
+  color: var(--rose);
+  font-size: 12px;
+  letter-spacing: 2px;
+  margin-bottom: 18px;
+}
+
+/* 共通ボタン */
+
+.action-button {
+  min-height: 44px;
+  padding: 9px 14px;
+  color: #24100e;
+  background: linear-gradient(135deg, #f0d5a5, #bd8c5e);
+  border: 1px solid #f4d8aa;
+  border-radius: 3px;
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  transition: .2s;
+}
+
+.action-button:hover {
+  background: linear-gradient(135deg, #fff0c9, #e4b47c);
+  box-shadow: 0 0 15px #e4b47c66;
+  transform: translateY(-2px);
+}
+
+.dark-button {
+  color: #f3d7d5;
+  background: #431522;
+  border: 1px solid #a66b70;
+}
+
+.dark-button:hover {
+  color: white;
+  background: #8c2d43;
+}
+
+/* =========================================
+   ToDo部分
+========================================= */
+
+.input-area {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+#todo-input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px;
+  background: #14070d;
+  border: 1px solid #a56d69;
+  border-radius: 3px;
+  color: white;
+  font-size: 15px;
+}
+
+#todo-input::placeholder {
+  color: #c4a0a2;
+}
+
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.todo-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 4px;
+  border-bottom: 1px solid #b982783d;
+}
+
+.todo-item input {
+  width: 22px;
+  height: 22px;
+  accent-color: #d49a83;
+}
+
+.todo-text {
+  flex: 1;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+}
+
+.completed {
+  color: #c4a0a5;
+  text-decoration: line-through;
+}
+
+.delete-button {
+  min-height: 44px;
+  padding: 8px 11px;
+  color: #f3d7d5;
+  background: #431522;
+  border: 1px solid #a66b70;
+}
+
+.empty-message {
+  color: #e0b9b9;
+  text-align: center;
+  font-size: 13px;
+  line-height: 2;
+  padding: 20px 5px;
+}
+
+.count {
+  text-align: right;
+  color: var(--gold-light);
+  font-size: 12px;
+  margin-top: 18px;
+}
+
+/* =========================================
+   チェス部分
+========================================= */
+
+.chess-card {
+  padding: 22px 12px;
+}
+
+.chess-heading {
+  text-align: center;
+  color: var(--gold-light);
+  font-family: Georgia, serif;
+  font-size: 24px;
+  letter-spacing: 4px;
+  margin: 0 0 5px;
+}
+
+.chess-subtitle {
+  text-align: center;
+  color: var(--rose);
+  font-size: 10px;
+  letter-spacing: 3px;
+  margin-bottom: 20px;
+}
+
+.player-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 9px;
+  color: var(--gold-light);
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+.player-label.active {
+  background: #d9b77e18;
+  border-left: 3px solid var(--gold);
+}
+
+.player-symbol {
+  font-size: 22px;
+}
+
+/* チェス盤 */
+
+.board-frame {
+  padding: 5px;
+  background: linear-gradient(135deg, #e5c58d, #75442f, #d9b77e);
+  box-shadow: 0 0 25px #00000088;
+}
+
+.chess-board {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  width: 100%;
+  aspect-ratio: 1;
+  border: 1px solid #392018;
+}
+
+.square {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+.light-square {
+  background: #e9d1b0;
+}
+
+.dark-square {
+  background: #79503e;
+}
+
+.square:hover {
+  filter: brightness(1.12);
+}
+
+.square.selected {
+  background: #c6a342 !important;
+}
+
+.square.last-move {
+  background: #b69a4d !important;
+}
+
+.square.legal-target::after {
+  content: "";
+  position: absolute;
+  width: 25%;
+  height: 25%;
+  border-radius: 50%;
+  background: #237b4b;
+  opacity: .8;
+}
+
+.square.capture-target::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border: 4px solid #a42c42;
+  border-radius: 50%;
+  background: transparent;
+}
+
+.piece {
+  position: relative;
+  z-index: 1;
+  font-family: "Segoe UI Symbol", "DejaVu Sans", serif;
+  font-size: clamp(25px, 8vw, 43px);
+  line-height: 1;
+  user-select: none;
+  pointer-events: none;
+}
+
+.white-piece {
+  color: #fffdf4;
+  text-shadow:
+    1px 2px 2px #222,
+    0 0 2px #222;
+}
+
+.black-piece {
+  color: #171013;
+  text-shadow:
+    0 1px 1px #e6d3b5,
+    0 0 2px #e6d3b5;
+}
+
+.coordinate {
+  position: absolute;
+  z-index: 2;
+  font-family: Arial, sans-serif;
+  font-size: 9px;
+  font-weight: bold;
+  pointer-events: none;
+}
+
+.rank-label {
+  top: 2px;
+  left: 3px;
+}
+
+.file-label {
+  right: 3px;
+  bottom: 1px;
+}
+
+.light-square .coordinate {
+  color: #79503e;
+}
+
+.dark-square .coordinate {
+  color: #f3d7bd;
+}
+
+.chess-status {
+  text-align: center;
+  color: var(--gold-light);
+  font-size: 13px;
+  line-height: 1.8;
+  padding: 15px 5px;
+  min-height: 55px;
+}
+
+.chess-controls {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chess-controls button {
+  min-height: 44px;
+}
+
+.move-history {
+  margin-top: 20px;
+  padding: 12px;
+  background: #12080d;
+  border: 1px solid #80534c;
+  border-radius: 3px;
+}
+
+.move-history-title {
+  color: var(--gold);
+  font-size: 11px;
+  letter-spacing: 3px;
+  margin-bottom: 10px;
+}
+
+.move-list {
+  max-height: 130px;
+  overflow-y: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px 15px;
+  color: #efd5d2;
+  font-size: 12px;
+}
+
+.promotion-area {
+  display: none;
+  margin-top: 15px;
+  padding: 12px;
+  background: #170811;
+  border: 1px solid var(--gold);
+  text-align: center;
+}
+
+.promotion-area.show {
+  display: block;
+}
+
+.promotion-area p {
+  color: var(--gold-light);
+  font-size: 13px;
+}
+
+.promotion-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.promotion-buttons button {
+  min-width: 48px;
+  font-size: 27px;
+}
+
+/* フッター */
+
+.bottom-butterfly {
+  text-align: center;
+  font-size: 35px;
+  margin-top: 25px;
+  filter: drop-shadow(0 0 12px #e59db0);
+}
+
+.footer {
+  text-align: center;
+  margin-top: 15px;
+  color: #d6aa9c;
+  font-family: Georgia, serif;
+  font-size: 10px;
+  letter-spacing: 5px;
+}
+
+/* 背景の蝶 */
+
+.floating-butterfly {
+  position: fixed;
+  z-index: 0;
+  pointer-events: none;
+  color: #f2b2c1;
+  opacity: .3;
+  text-shadow: 0 0 15px #ed8ba8;
+}
+
+.b1 {
+  top: 12%;
+  left: 3%;
+  font-size: 43px;
+}
+
+.b2 {
+  top: 57%;
+  right: 3%;
+  font-size: 50px;
+}
+
+.b3 {
+  bottom: 8%;
+  left: 8%;
+  font-size: 30px;
+}
+
+@media(max-width: 400px) {
+  body {
+    padding: 20px 10px 40px;
+  }
+
+  .main-card {
+    padding: 20px 12px;
+  }
+
+  .chess-card {
+    padding: 18px 9px;
+  }
+
+  .square .piece {
+    font-size: 9vw;
+  }
+}
+
+@media(prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- =========================================
+     2. 画面の部品（HTML）
+========================================= -->
+
+<div class="floating-butterfly b1" aria-hidden="true">🦋</div>
+<div class="floating-butterfly b2" aria-hidden="true">🦋</div>
+<div class="floating-butterfly b3" aria-hidden="true">✧</div>
+
+<main class="container">
+
+  <div class="top-line">EST. MIDNIGHT</div>
+
+  <h1>MIDNIGHT</h1>
+
+  <p class="subtitle">BUTTERFLY GARDEN</p>
+
+  <div class="main-emblem" aria-hidden="true">🦋</div>
+
+  <!-- ToDoアプリ -->
+  <section class="main-card">
+
+    <div class="card-butterfly" aria-hidden="true">🦋</div>
+
+    <div class="section-title">YOUR PRIVATE COLLECTION</div>
+    <div class="section-japanese">今日のやることを、美しく。</div>
+
+    <div class="input-area">
+      <input
+        type="text"
+        id="todo-input"
+        placeholder="やることを入力"
+        aria-label="やることを入力"
+      >
+      <button class="action-button" id="add-button" type="button">
+        ＋ 追加
+      </button>
+    </div>
+
+    <ul id="todo-list"></ul>
+
+    <p id="empty-message" class="empty-message">
+      🦋<br>
+      まだやることがありません。<br>
+      上の欄に入力して追加しましょう。
+    </p>
+
+    <p id="count" class="count" hidden></p>
+
+  </section>
+
+  <!-- チェスゲーム -->
+  <section class="main-card chess-card">
+
+    <div class="card-butterfly" aria-hidden="true">♛</div>
+
+    <h2 class="chess-heading">THE CHESS</h2>
+
+    <div class="chess-subtitle">
+      ROYAL BATTLE ・ MIDNIGHT EDITION
+    </div>
+
+    <div class="player-label" id="black-label">
+      <span>BLACK PLAYER</span>
+      <span class="player-symbol">♚</span>
+    </div>
+
+    <div class="board-frame">
+      <div
+        id="chess-board"
+        class="chess-board"
+        role="group"
+        aria-label="チェス盤"
+      ></div>
+    </div>
+
+    <div class="player-label active" id="white-label">
+      <span>WHITE PLAYER</span>
+      <span class="player-symbol">♔</span>
+    </div>
+
+    <div id="chess-status" class="chess-status" aria-live="polite">
+      白の番です。駒を選んでください。
+    </div>
+
+    <div class="chess-controls">
+      <button class="action-button dark-button" id="undo-button">
+        ↶ 一手戻す
+      </button>
+
+      <button class="action-button" id="restart-button">
+        ⟳ 最初から
+      </button>
+    </div>
+
+    <!-- プロモーション選択 -->
+    <div id="promotion-area" class="promotion-area">
+      <p>昇格する駒を選んでください</p>
+      <div class="promotion-buttons" id="promotion-buttons"></div>
+    </div>
+
+    <!-- 棋譜 -->
+    <div class="move-history">
+      <div class="move-history-title">✦ BATTLE HISTORY ✦</div>
+      <div id="move-list" class="move-list">
+        まだ対局は始まっていません。
+      </div>
+    </div>
+
+  </section>
+
+  <div class="bottom-butterfly" aria-hidden="true">🦋</div>
+
+  <div class="footer">BEAUTY IN THE DARK</div>
+
+</main>
+
+
+<script>
+/* =========================================
+   3. 動き（JavaScript）
+========================================= */
+
+
+/* =========================================
+   ToDoアプリ
+========================================= */
+
+const todoInput = document.getElementById("todo-input");
+const addButton = document.getElementById("add-button");
+const todoList = document.getElementById("todo-list");
+const emptyMessage = document.getElementById("empty-message");
+const count = document.getElementById("count");
+
+let todos = [];
+
+// 保存データの読み込み
+try {
+  const saved = localStorage.getItem("myTodos");
+
+  if (saved !== null) {
+    const data = JSON.parse(saved);
+
+    if (
+      Array.isArray(data) &&
+      data.every(t =>
+        t &&
+        typeof t.text === "string" &&
+        typeof t.completed === "boolean"
+      )
+    ) {
+      todos = data;
+    }
+  }
+} catch (error) {
+  todos = [];
+}
+
+// 保存
+function saveTodos() {
+  try {
+    localStorage.setItem("myTodos", JSON.stringify(todos));
+  } catch (error) {
+    console.log("ToDoを保存できませんでした");
+  }
+}
+
+// ToDo画面更新
+function renderTodos() {
+  todoList.innerHTML = "";
+
+  if (todos.length === 0) {
+    emptyMessage.hidden = false;
+    count.hidden = true;
+    return;
+  }
+
+  emptyMessage.hidden = true;
+  count.hidden = false;
+
+  const remaining = todos.filter(t => !t.completed).length;
+
+  count.textContent =
+    "残り " + remaining + " 件（全部で " + todos.length + " 件）";
+
+  todos.forEach((todo, index) => {
+    const li = document.createElement("li");
+    li.className = "todo-item";
+
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+    checkbox.checked = todo.completed;
+    checkbox.setAttribute("aria-label", todo.text + "を完了にする");
+
+    checkbox.addEventListener("change", function() {
+      todos[index].completed = checkbox.checked;
+      saveTodos();
+      renderTodos();
+    });
+
+    const text = document.createElement("span");
+    text.className = "todo-text";
+    text.textContent = todo.text;
+
+    if (todo.completed) {
+      text.classList.add("completed");
+    }
+
+    const deleteButton = document.createElement("button");
+    deleteButton.textContent = "✕ 削除";
+    deleteButton.className = "delete-button";
+    deleteButton.type = "button";
+    deleteButton.setAttribute("aria-label", todo.text + "を削除");
+
+    deleteButton.addEventListener("click", function() {
+      todos.splice(index, 1);
+      saveTodos();
+      renderTodos();
+    });
+
+    li.append(checkbox, text, deleteButton);
+    todoList.appendChild(li);
+  });
+}
+
+// ToDo追加
+function addTodo() {
+  const text = todoInput.value.trim();
+
+  if (text === "") return;
+
+  todos.push({
+    text: text,
+    completed: false
+  });
+
+  saveTodos();
+  renderTodos();
+
+  todoInput.value = "";
+  todoInput.focus();
+}
+
+addButton.addEventListener("click", addTodo);
+
+todoInput.addEventListener("keydown", function(event) {
+  if (event.key === "Enter") {
+    addTodo();
+  }
+});
+
+renderTodos();
+
+
+/* =========================================
+   チェスゲーム
+   0x88方式で盤面と移動を管理する
+========================================= */
+
+// 駒の文字
+const pieces = {
+  K: "♔",
+  Q: "♕",
+  R: "♖",
+  B: "♗",
+  N: "♘",
+  P: "♙",
+  k: "♚",
+  q: "♛",
+  r: "♜",
+  b: "♝",
+  n: "♞",
+  p: "♟"
+};
+
+// 駒の移動方向
+const directions = {
+  n: [-33, -31, -18, -14, 14, 18, 31, 33],
+  b: [-17, -15, 15, 17],
+  r: [-16, -1, 1, 16],
+  k: [-17, -16, -15, -1, 1, 15, 16, 17]
+};
+
+const isBoardSquare = i =>
+  i >= 0 && i < 128 && !(i & 0x88);
+
+const colorOf = p => {
+  if (!p || p === ".") return 0;
+  return p === p.toUpperCase() ? 1 : -1;
+};
+
+const squareName = i =>
+  "abcdefgh"[i & 7] + (8 - (i >> 4));
+
+const squareIndex = name =>
+  (8 - Number(name[1])) * 16 + "abcdefgh".indexOf(name[0]);
+
+// 初期盤面
+function createInitialGame() {
+  const board = Array(128).fill(".");
+
+  const back = "RNBQKBNR";
+
+  for (let file = 0; file < 8; file++) {
+    board[file] = back[file].toLowerCase();
+    board[16 + file] = "p";
+    board[96 + file] = "P";
+    board[112 + file] = back[file];
+  }
+
+  return {
+    board: board,
+    turn: 1,
+    castling: 15,
+    ep: -1,
+    half: 0,
+    full: 1,
+    lastMove: null
+  };
+}
+
+let game = createInitialGame();
+let history = [];
+let selectedSquare = -1;
+let legalTargets = [];
+let pendingPromotion = null;
+let gameOver = false;
+
+// 盤面の状態をコピーする
+function copyGame(s) {
+  return {
+    board: s.board.slice(),
+    turn: s.turn,
+    castling: s.castling,
+    ep: s.ep,
+    half: s.half,
+    full: s.full,
+    lastMove: s.lastMove ? s.lastMove.slice() : null
+  };
+}
+
+// 駒が攻撃しているか確認
+function isAttacked(s, target, byColor) {
+  for (let from = 0; from < 128; from++) {
+    if (!isBoardSquare(from)) continue;
+    if (colorOf(s.board[from]) !== byColor) continue;
+
+    const piece = s.board[from].toLowerCase();
+
+    // ポーンの攻撃
+    if (piece === "p") {
+      const direction = -16 * byColor;
+
+      if (target === from + direction - 1 ||
+          target === from + direction + 1) {
+        return true;
+      }
+
+      continue;
+    }
+
+    const dirs = directions[piece] || [];
+
+    for (const d of dirs) {
+      let to = from + d;
+
+      while (isBoardSquare(to)) {
+        if (to === target) return true;
+
+        if (s.board[to] !== ".") break;
+
+        if (piece === "n" || piece === "k") break;
+
+        to += d;
+      }
+    }
+  }
+
+  return false;
+}
+
+// 王手かどうか
+function isInCheck(s, color = s.turn) {
+  const king = s.board.indexOf(color === 1 ? "K" : "k");
+
+  if (king < 0) return true;
+
+  return isAttacked(s, king, -color);
+}
+
+// 手を適用する
+function applyMove(s, move) {
+  const [from, to, promotion, flag] = move;
+
+  const board = s.board.slice();
+  const piece = board[from];
+  const captured = board[to];
+
+  let castling = s.castling;
+
+  board[from] = ".";
+
+  board[to] = promotion
+    ? (s.turn === 1 ? promotion.toUpperCase() : promotion)
+    : piece;
+
+  // アンパッサン
+  if (flag === "ep") {
+    board[to + 16 * s.turn] = ".";
+  }
+
+  // キャスリング
+  if (flag === "castle") {
+    const rookFrom = to > from ? from + 3 : from - 4;
+    const rookTo = to > from ? from + 1 : from - 1;
+
+    board[rookTo] = board[rookFrom];
+    board[rookFrom] = ".";
+  }
+
+  // キングが動いた場合
+  if (piece === "K") castling &= ~3;
+  if (piece === "k") castling &= ~12;
+
+  // ルークが動いた場合
+  const rookRights = {
+    119: 1,
+    112: 2,
+    7: 4,
+    0: 8
+  };
+
+  if (piece.toLowerCase() === "r") {
+    castling &= ~(rookRights[from] || 0);
+  }
+
+  // ルークが取られた場合
+  if (captured.toLowerCase() === "r") {
+    castling &= ~(rookRights[to] || 0);
+  }
+
+  return {
+    board: board,
+    turn: -s.turn,
+    castling: castling,
+    ep: piece.toLowerCase() === "p" &&
+        Math.abs(to - from) === 32
+        ? (to + from) / 2 : -1,
+    half: piece.toLowerCase() === "p" ||
+          captured !== "." ||
+          flag === "ep"
+          ? 0 : s.half + 1,
+    full: s.full + (s.turn === -1 ? 1 : 0),
+    lastMove: [from, to]
+  };
+}
+
+// 移動可能な候補を作る
+function generatePseudoMoves(s) {
+  const moves = [];
+
+  function addMove(from, to, flag = "") {
+    const piece = s.board[from];
+
+    if (s.board[to].toLowerCase() === "k") return;
+
+    // 最後の段に到達したポーン
+    if (
+      piece.toLowerCase() === "p" &&
+      ((to >> 4) === 0 || (to >> 4) === 7)
+    ) {
+      for (const p of ["q", "r", "b", "n"]) {
+        moves.push([from, to, p, flag]);
+      }
+    } else {
+      moves.push([from, to, "", flag]);
+    }
+  }
+
+  for (let from = 0; from < 128; from++) {
+    if (!isBoardSquare(from)) continue;
+    if (colorOf(s.board[from]) !== s.turn) continue;
+
+    const piece = s.board[from].toLowerCase();
+
+    if (piece === "p") {
+      const direction = -16 * s.turn;
+      const one = from + direction;
+
+      // 前進
+      if (isBoardSquare(one) && s.board[one] === ".") {
+        addMove(from, one);
+
+        // 2マス前進
+        const startRank = s.turn === 1 ? 6 : 1;
+        const two = from + direction * 2;
+
+        if (
+          (from >> 4) === startRank &&
+          s.board[two] === "."
+        ) {
+          addMove(from, two);
+        }
+      }
+
+      // 斜めの攻撃
+      for (const side of [-1, 1]) {
+        const to = one + side;
+
+        if (!isBoardSquare(to)) continue;
+
+        if (colorOf(s.board[to]) === -s.turn) {
+          addMove(from, to);
+        } else if (
+          to === s.ep &&
+          s.board[to] === "." &&
+          s.board[to + 16 * s.turn] ===
+            (s.turn === 1 ? "p" : "P")
+        ) {
+          addMove(from, to, "ep");
+        }
+      }
+
+    } else {
+      const dirs = directions[piece] || [];
+
+      for (const d of dirs) {
+        let to = from + d;
+
+        while (isBoardSquare(to)) {
+          if (colorOf(s.board[to]) === s.turn) break;
+
+          addMove(from, to);
+
+          if (
+            s.board[to] !== "." ||
+            piece === "n" ||
+            piece === "k"
+          ) break;
+
+          to += d;
+        }
+      }
+
+      // キャスリング
+      const home = s.turn === 1 ? 116 : 4;
+      const rook = s.turn === 1 ? "R" : "r";
+      const rights = s.turn === 1 ? [1, 2] : [4, 8];
+
+      if (piece === "k" && from === home && !isInCheck(s)) {
+
+        // キングサイド
+        if (
+          (s.castling & rights[0]) &&
+          s.board[from + 3] === rook &&
+          s.board[from + 1] === "." &&
+          s.board[from + 2] === "." &&
+          !isAttacked(s, from + 1, -s.turn) &&
+          !isAttacked(s, from + 2, -s.turn)
+        ) {
+          addMove(from, from + 2, "castle");
+        }
+
+        // クイーンサイド
+        if (
+          (s.castling & rights[1]) &&
+          s.board[from - 4] === rook &&
+          s.board[from - 1] === "." &&
+          s.board[from - 2] === "." &&
+          s.board[from - 3] === "." &&
+          !isAttacked(s, from - 1, -s.turn) &&
+          !isAttacked(s, from - 2, -s.turn)
+        ) {
+          addMove(from, from - 2, "castle");
+        }
+      }
+    }
+  }
+
+  return moves;
+}
+
+// 王手にならない合法手だけを残す
+function generateLegalMoves(s) {
+  return generatePseudoMoves(s).filter(move => {
+    const next = applyMove(s, move);
+    return !isInCheck(next, s.turn);
+  });
+}
+
+// 現在の局面の判定
+function getGameStatus() {
+  const moves = generateLegalMoves(game);
+  const check = isInCheck(game);
+
+  if (moves.length === 0) {
+    gameOver = true;
+
+    if (check) {
+      return game.turn === 1
+        ? "チェックメイト！黒の勝利です！"
+        : "チェックメイト！白の勝利です！";
+    }
+
+    return "ステイルメイト！引き分けです。";
+  }
+
+  gameOver = false;
+
+  if (check) {
+    return (game.turn === 1 ? "白" : "黒") + "が王手されています！";
+  }
+
+  return (game.turn === 1 ? "白" : "黒") + "の番です。";
+}
+
+// 移動先を表示する
+function getMovesFrom(square) {
+  return generateLegalMoves(game).filter(move => move[0] === square);
+}
+
+// 駒の移動
+function makeMove(move) {
+  history.push(copyGame(game));
+
+  game = applyMove(game, move);
+
+  selectedSquare = -1;
+  legalTargets = [];
+  pendingPromotion = null;
+
+  document.getElementById("promotion-area").classList.remove("show");
+
+  renderChess();
+}
+
+// マスをクリック
+function handleSquareClick(square) {
+  if (gameOver || pendingPromotion) return;
+
+  const piece = game.board[square];
+
+  // 自分の駒を選択
+  if (colorOf(piece) === game.turn) {
+    selectedSquare = selectedSquare === square ? -1 : square;
+
+    legalTargets = selectedSquare === -1
+      ? []
+      : getMovesFrom(selectedSquare);
+
+    renderChess();
+    return;
+  }
+
+  // 移動先を選択
+  const possible = legalTargets.filter(
+    move => move[1] === square
+  );
+
+  if (possible.length === 0) return;
+
+  // プロモーションの場合
+  if (possible.length > 1) {
+    pendingPromotion = possible;
+
+    showPromotion();
+    return;
+  }
+
+  makeMove(possible[0]);
+}
+
+// プロモーション選択
+function showPromotion() {
+  const area = document.getElementById("promotion-area");
+  const buttons = document.getElementById("promotion-buttons");
+
+  buttons.innerHTML = "";
+
+  const symbols = {
+    q: "♛",
+    r: "♜",
+    b: "♝",
+    n: "♞"
+  };
+
+  pendingPromotion.forEach(move => {
+    const button = document.createElement("button");
+    button.className = "action-button dark-button";
+    button.textContent = symbols[move[2]];
+    button.setAttribute("aria-label", {
+      q: "クイーン",
+      r: "ルーク",
+      b: "ビショップ",
+      n: "ナイト"
+    }[move[2]]);
+
+    button.addEventListener("click", () => {
+      makeMove(move);
+    });
+
+    buttons.appendChild(button);
+  });
+
+  area.classList.add("show");
+}
+
+// 盤面を描画
+function renderChess() {
+  const boardElement = document.getElementById("chess-board");
+
+  boardElement.innerHTML = "";
+
+  for (let rank = 0; rank < 8; rank++) {
+    for (let file = 0; file < 8; file++) {
+
+      const square = rank * 16 + file;
+      const piece = game.board[square];
+
+      const cell = document.createElement("button");
+
+      cell.type = "button";
+      cell.className =
+        "square " +
+        ((rank + file) % 2 === 0
+          ? "light-square"
+          : "dark-square");
+
+      cell.setAttribute(
+        "aria-label",
+        squareName(square) + " " +
+        (piece === "." ? "空きマス" : "駒")
+      );
+
+      // 選択中
+      if (selectedSquare === square) {
+        cell.classList.add("selected");
+      }
+
+      // 直前の移動
+      if (
+        game.lastMove &&
+        game.lastMove.includes(square)
+      ) {
+        cell.classList.add("last-move");
+      }
+
+      // 移動可能なマス
+      const target = legalTargets.some(m => m[1] === square);
+
+      if (target) {
+        const isCapture =
+          piece !== "." ||
+          legalTargets.some(m => m[1] === square && m[3] === "ep");
+
+        cell.classList.add(
+          isCapture ? "capture-target" : "legal-target"
+        );
+      }
+
+      // 駒
+      if (piece !== ".") {
+        const span = document.createElement("span");
+
+        span.className =
+          "piece " +
+          (colorOf(piece) === 1
+            ? "white-piece"
+            : "black-piece");
+
+        span.textContent = pieces[piece];
+
+        cell.appendChild(span);
+      }
+
+      // 座標
+      if (file === 0) {
+        const rankLabel = document.createElement("span");
+        rankLabel.className = "coordinate rank-label";
+        rankLabel.textContent = 8 - rank;
+        cell.appendChild(rankLabel);
+      }
+
+      if (rank === 7) {
+        const fileLabel = document.createElement("span");
+        fileLabel.className = "coordinate file-label";
+        fileLabel.textContent = "abcdefgh"[file];
+        cell.appendChild(fileLabel);
+      }
+
+      cell.addEventListener("click", () => {
+        handleSquareClick(square);
+      });
+
+      boardElement.appendChild(cell);
+    }
+  }
+
+  // 手番表示
+  document.getElementById("white-label")
+    .classList.toggle("active", game.turn === 1);
+
+  document.getElementById("black-label")
+    .classList.toggle("active", game.turn === -1);
+
+  // ゲーム状況
+  const status = getGameStatus();
+
+  document.getElementById("chess-status").textContent = status;
+
+  // 戻るボタン
+  document.getElementById("undo-button").disabled =
+    history.length === 0;
+
+  // 棋譜更新
+  renderHistory();
+}
+
+// 棋譜を表示
+function renderHistory() {
+  const list = document.getElementById("move-list");
+
+  list.innerHTML = "";
+
+  if (history.length === 0) {
+    list.textContent = "まだ対局は始まっていません。";
+    return;
+  }
+
+  history.forEach((oldGame, index) => {
+    const moveNumber = Math.floor(index / 2) + 1;
+
+    const text = document.createElement("span");
+
+    text.textContent =
+      (index % 2 === 0 ? moveNumber + ". " : "  ") +
+      squareName(game.lastMove ? game.lastMove[0] : 0);
+
+    // 実際の棋譜は移動時に保存する
+    text.textContent =
+      moveLabels[index] || ("Move " + (index + 1));
+
+    list.appendChild(text);
+  });
+}
+
+// 棋譜を記録する
+let moveLabels = [];
+
+// 元のmakeMoveを拡張して棋譜を保存
+const originalMakeMove = makeMove;
+
+makeMove = function(move) {
+  const from = squareName(move[0]);
+  const to = squareName(move[1]);
+
+  const side = game.turn === 1 ? "白" : "黒";
+
+  let label = side + ": " + from + " → " + to;
+
+  if (move[2]) {
+    label += " = " + move[2].toUpperCase();
+  }
+
+  if (move[3] === "castle") {
+    label += "（キャスリング）";
+  }
+
+  moveLabels.push(label);
+
+  originalMakeMove(move);
+};
+
+// 一手戻す
+document.getElementById("undo-button")
+  .addEventListener("click", function() {
+
+    if (history.length === 0) return;
+
+    game = history.pop();
+    moveLabels.pop();
+
+    selectedSquare = -1;
+    legalTargets = [];
+    pendingPromotion = null;
+
+    renderChess();
+  });
+
+// 最初から
+document.getElementById("restart-button")
+  .addEventListener("click", function() {
+
+    game = createInitialGame();
+    history = [];
+    moveLabels = [];
+
+    selectedSquare = -1;
+    legalTargets = [];
+    pendingPromotion = null;
+    gameOver = false;
+
+    document.getElementById("promotion-area")
+      .classList.remove("show");
+
+    renderChess();
+  });
+
+// 最初の盤面を表示
+renderChess();
+
+</script>
+
+</body>
+</html>
